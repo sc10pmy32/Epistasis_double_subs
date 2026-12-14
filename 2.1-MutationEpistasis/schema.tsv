@@ -1,0 +1,119 @@
+table	field	dtype	role	description_ru	unit	n_missing
+proteins.parquet	protein_id	object	metadata	Идентификатор родительского белка; группа для валидации		0
+proteins.parquet	source_WT_name	object	metadata	Имя родительской последовательности в исходной таблице		0
+proteins.parquet	sequence	object	metadata	Аминокислотная последовательность WT	aa	0
+proteins.parquet	sequence_length	int64	metadata	Длина WT	aa	0
+proteins.parquet	source_cluster	object	metadata	Кластер/класс WT из исходного набора; это не рассчитанная нами группа гомологии		0
+proteins.parquet	structure_file	object	metadata	Относительный путь к структуре родительского белка		0
+proteins.parquet	structure_mapping	object	metadata	exact: точное совпадение последовательностей; aligned: сопоставление с >=95% совпадений; unavailable/low_identity: геометрические признаки отсутствуют		0
+proteins.parquet	dG_wt	float64	metadata	Измеренная энергия стабильности родительской последовательности	kcal/mol	0
+observations.parquet	observation_id	object	id	Уникальный идентификатор двойного мутанта		0
+observations.parquet	protein_id	object	metadata	Идентификатор родительского белка; группа для валидации		0
+observations.parquet	source_variant_name	object	metadata	Имя варианта в исходной таблице		0
+observations.parquet	mutation_a	object	metadata	Первая замена, например T9Q; нумерация в WT начинается с 1		0
+observations.parquet	mutation_b	object	metadata	Вторая замена; нумерация в WT начинается с 1		0
+observations.parquet	mutant_sequence	object	metadata	Последовательность двойного мутанта	aa	0
+targets.parquet	observation_id	object	id	Уникальный идентификатор двойного мутанта		0
+targets.parquet	epistasis_dG	float64	target	Эпистаз: G_AB - G_A - G_B + G_WT; знак соответствует положительной энергии разворачивания G	kcal/mol	0
+targets.parquet	dG_double	float64	target	Измеренная энергия стабильности двойного мутанта; не использовать как вход для эпистаза	kcal/mol	0
+targets.parquet	ddG_double_stabilizing	float64	target	Исходный ddG_ML: положительное значение соответствует стабилизации; ddG_ML = G_mut - G_WT	kcal/mol	0
+features_single_effects.parquet	observation_id	object	id	Уникальный идентификатор двойного мутанта		0
+features_single_effects.parquet	dG_wt	float64	feature	Измеренная энергия WT, доступная в постановке с известными одиночными эффектами	kcal/mol	0
+features_single_effects.parquet	deltaG_single_a	float64	feature	G_A - G_WT: измеренный эффект первой одиночной замены	kcal/mol	0
+features_single_effects.parquet	deltaG_single_b	float64	feature	G_B - G_WT: измеренный эффект второй одиночной замены	kcal/mol	0
+features_single_effects.parquet	additive_dG_double	float64	feature	Аддитивный прогноз G_A + G_B - G_WT	kcal/mol	0
+features_structure.parquet	observation_id	object	id	Уникальный идентификатор двойного мутанта		0
+features_structure.parquet	position_a	int64	feature	Позиция первой замены в WT	aa	0
+features_structure.parquet	position_b	int64	feature	Позиция второй замены в WT	aa	0
+features_structure.parquet	sequence_separation	int64	feature	Абсолютное расстояние между позициями в последовательности	aa	0
+features_structure.parquet	sequence_length	int64	feature	Длина WT	aa	0
+features_structure.parquet	CA_distance	float64	feature	Расстояние между C-alpha двух позиций в структуре WT	angstrom	0
+features_structure.parquet	CA_neighbors_a_10A	float64	feature	Число других C-alpha не дальше 10 A от первой позиции	count	0
+features_structure.parquet	CA_neighbors_b_10A	float64	feature	Число других C-alpha не дальше 10 A от второй позиции	count	0
+features_structure.parquet	wt_a_A	int64	feature	Аминокислота WT в позиции a равна A: индикатор 0/1		0
+features_structure.parquet	alt_a_A	int64	feature	Аминокислота после замены в позиции a равна A: индикатор 0/1		0
+features_structure.parquet	wt_a_C	int64	feature	Аминокислота WT в позиции a равна C: индикатор 0/1		0
+features_structure.parquet	alt_a_C	int64	feature	Аминокислота после замены в позиции a равна C: индикатор 0/1		0
+features_structure.parquet	wt_a_D	int64	feature	Аминокислота WT в позиции a равна D: индикатор 0/1		0
+features_structure.parquet	alt_a_D	int64	feature	Аминокислота после замены в позиции a равна D: индикатор 0/1		0
+features_structure.parquet	wt_a_E	int64	feature	Аминокислота WT в позиции a равна E: индикатор 0/1		0
+features_structure.parquet	alt_a_E	int64	feature	Аминокислота после замены в позиции a равна E: индикатор 0/1		0
+features_structure.parquet	wt_a_F	int64	feature	Аминокислота WT в позиции a равна F: индикатор 0/1		0
+features_structure.parquet	alt_a_F	int64	feature	Аминокислота после замены в позиции a равна F: индикатор 0/1		0
+features_structure.parquet	wt_a_G	int64	feature	Аминокислота WT в позиции a равна G: индикатор 0/1		0
+features_structure.parquet	alt_a_G	int64	feature	Аминокислота после замены в позиции a равна G: индикатор 0/1		0
+features_structure.parquet	wt_a_H	int64	feature	Аминокислота WT в позиции a равна H: индикатор 0/1		0
+features_structure.parquet	alt_a_H	int64	feature	Аминокислота после замены в позиции a равна H: индикатор 0/1		0
+features_structure.parquet	wt_a_I	int64	feature	Аминокислота WT в позиции a равна I: индикатор 0/1		0
+features_structure.parquet	alt_a_I	int64	feature	Аминокислота после замены в позиции a равна I: индикатор 0/1		0
+features_structure.parquet	wt_a_K	int64	feature	Аминокислота WT в позиции a равна K: индикатор 0/1		0
+features_structure.parquet	alt_a_K	int64	feature	Аминокислота после замены в позиции a равна K: индикатор 0/1		0
+features_structure.parquet	wt_a_L	int64	feature	Аминокислота WT в позиции a равна L: индикатор 0/1		0
+features_structure.parquet	alt_a_L	int64	feature	Аминокислота после замены в позиции a равна L: индикатор 0/1		0
+features_structure.parquet	wt_a_M	int64	feature	Аминокислота WT в позиции a равна M: индикатор 0/1		0
+features_structure.parquet	alt_a_M	int64	feature	Аминокислота после замены в позиции a равна M: индикатор 0/1		0
+features_structure.parquet	wt_a_N	int64	feature	Аминокислота WT в позиции a равна N: индикатор 0/1		0
+features_structure.parquet	alt_a_N	int64	feature	Аминокислота после замены в позиции a равна N: индикатор 0/1		0
+features_structure.parquet	wt_a_P	int64	feature	Аминокислота WT в позиции a равна P: индикатор 0/1		0
+features_structure.parquet	alt_a_P	int64	feature	Аминокислота после замены в позиции a равна P: индикатор 0/1		0
+features_structure.parquet	wt_a_Q	int64	feature	Аминокислота WT в позиции a равна Q: индикатор 0/1		0
+features_structure.parquet	alt_a_Q	int64	feature	Аминокислота после замены в позиции a равна Q: индикатор 0/1		0
+features_structure.parquet	wt_a_R	int64	feature	Аминокислота WT в позиции a равна R: индикатор 0/1		0
+features_structure.parquet	alt_a_R	int64	feature	Аминокислота после замены в позиции a равна R: индикатор 0/1		0
+features_structure.parquet	wt_a_S	int64	feature	Аминокислота WT в позиции a равна S: индикатор 0/1		0
+features_structure.parquet	alt_a_S	int64	feature	Аминокислота после замены в позиции a равна S: индикатор 0/1		0
+features_structure.parquet	wt_a_T	int64	feature	Аминокислота WT в позиции a равна T: индикатор 0/1		0
+features_structure.parquet	alt_a_T	int64	feature	Аминокислота после замены в позиции a равна T: индикатор 0/1		0
+features_structure.parquet	wt_a_V	int64	feature	Аминокислота WT в позиции a равна V: индикатор 0/1		0
+features_structure.parquet	alt_a_V	int64	feature	Аминокислота после замены в позиции a равна V: индикатор 0/1		0
+features_structure.parquet	wt_a_W	int64	feature	Аминокислота WT в позиции a равна W: индикатор 0/1		0
+features_structure.parquet	alt_a_W	int64	feature	Аминокислота после замены в позиции a равна W: индикатор 0/1		0
+features_structure.parquet	wt_a_Y	int64	feature	Аминокислота WT в позиции a равна Y: индикатор 0/1		0
+features_structure.parquet	alt_a_Y	int64	feature	Аминокислота после замены в позиции a равна Y: индикатор 0/1		0
+features_structure.parquet	hydropathy_change_a	float64	feature	Изменение гидропатии Kyte-Doolittle после замены в позиции a	KD	0
+features_structure.parquet	mass_change_a	float64	feature	Изменение молекулярной массы аминокислоты после замены в позиции a	Da	0
+features_structure.parquet	wt_b_A	int64	feature	Аминокислота WT в позиции b равна A: индикатор 0/1		0
+features_structure.parquet	alt_b_A	int64	feature	Аминокислота после замены в позиции b равна A: индикатор 0/1		0
+features_structure.parquet	wt_b_C	int64	feature	Аминокислота WT в позиции b равна C: индикатор 0/1		0
+features_structure.parquet	alt_b_C	int64	feature	Аминокислота после замены в позиции b равна C: индикатор 0/1		0
+features_structure.parquet	wt_b_D	int64	feature	Аминокислота WT в позиции b равна D: индикатор 0/1		0
+features_structure.parquet	alt_b_D	int64	feature	Аминокислота после замены в позиции b равна D: индикатор 0/1		0
+features_structure.parquet	wt_b_E	int64	feature	Аминокислота WT в позиции b равна E: индикатор 0/1		0
+features_structure.parquet	alt_b_E	int64	feature	Аминокислота после замены в позиции b равна E: индикатор 0/1		0
+features_structure.parquet	wt_b_F	int64	feature	Аминокислота WT в позиции b равна F: индикатор 0/1		0
+features_structure.parquet	alt_b_F	int64	feature	Аминокислота после замены в позиции b равна F: индикатор 0/1		0
+features_structure.parquet	wt_b_G	int64	feature	Аминокислота WT в позиции b равна G: индикатор 0/1		0
+features_structure.parquet	alt_b_G	int64	feature	Аминокислота после замены в позиции b равна G: индикатор 0/1		0
+features_structure.parquet	wt_b_H	int64	feature	Аминокислота WT в позиции b равна H: индикатор 0/1		0
+features_structure.parquet	alt_b_H	int64	feature	Аминокислота после замены в позиции b равна H: индикатор 0/1		0
+features_structure.parquet	wt_b_I	int64	feature	Аминокислота WT в позиции b равна I: индикатор 0/1		0
+features_structure.parquet	alt_b_I	int64	feature	Аминокислота после замены в позиции b равна I: индикатор 0/1		0
+features_structure.parquet	wt_b_K	int64	feature	Аминокислота WT в позиции b равна K: индикатор 0/1		0
+features_structure.parquet	alt_b_K	int64	feature	Аминокислота после замены в позиции b равна K: индикатор 0/1		0
+features_structure.parquet	wt_b_L	int64	feature	Аминокислота WT в позиции b равна L: индикатор 0/1		0
+features_structure.parquet	alt_b_L	int64	feature	Аминокислота после замены в позиции b равна L: индикатор 0/1		0
+features_structure.parquet	wt_b_M	int64	feature	Аминокислота WT в позиции b равна M: индикатор 0/1		0
+features_structure.parquet	alt_b_M	int64	feature	Аминокислота после замены в позиции b равна M: индикатор 0/1		0
+features_structure.parquet	wt_b_N	int64	feature	Аминокислота WT в позиции b равна N: индикатор 0/1		0
+features_structure.parquet	alt_b_N	int64	feature	Аминокислота после замены в позиции b равна N: индикатор 0/1		0
+features_structure.parquet	wt_b_P	int64	feature	Аминокислота WT в позиции b равна P: индикатор 0/1		0
+features_structure.parquet	alt_b_P	int64	feature	Аминокислота после замены в позиции b равна P: индикатор 0/1		0
+features_structure.parquet	wt_b_Q	int64	feature	Аминокислота WT в позиции b равна Q: индикатор 0/1		0
+features_structure.parquet	alt_b_Q	int64	feature	Аминокислота после замены в позиции b равна Q: индикатор 0/1		0
+features_structure.parquet	wt_b_R	int64	feature	Аминокислота WT в позиции b равна R: индикатор 0/1		0
+features_structure.parquet	alt_b_R	int64	feature	Аминокислота после замены в позиции b равна R: индикатор 0/1		0
+features_structure.parquet	wt_b_S	int64	feature	Аминокислота WT в позиции b равна S: индикатор 0/1		0
+features_structure.parquet	alt_b_S	int64	feature	Аминокислота после замены в позиции b равна S: индикатор 0/1		0
+features_structure.parquet	wt_b_T	int64	feature	Аминокислота WT в позиции b равна T: индикатор 0/1		0
+features_structure.parquet	alt_b_T	int64	feature	Аминокислота после замены в позиции b равна T: индикатор 0/1		0
+features_structure.parquet	wt_b_V	int64	feature	Аминокислота WT в позиции b равна V: индикатор 0/1		0
+features_structure.parquet	alt_b_V	int64	feature	Аминокислота после замены в позиции b равна V: индикатор 0/1		0
+features_structure.parquet	wt_b_W	int64	feature	Аминокислота WT в позиции b равна W: индикатор 0/1		0
+features_structure.parquet	alt_b_W	int64	feature	Аминокислота после замены в позиции b равна W: индикатор 0/1		0
+features_structure.parquet	wt_b_Y	int64	feature	Аминокислота WT в позиции b равна Y: индикатор 0/1		0
+features_structure.parquet	alt_b_Y	int64	feature	Аминокислота после замены в позиции b равна Y: индикатор 0/1		0
+features_structure.parquet	hydropathy_change_b	float64	feature	Изменение гидропатии Kyte-Doolittle после замены в позиции b	KD	0
+features_structure.parquet	mass_change_b	float64	feature	Изменение молекулярной массы аминокислоты после замены в позиции b	Da	0
+measurement_qc.parquet	observation_id	object	id	Уникальный идентификатор двойного мутанта		0
+measurement_qc.parquet	assay_CI_width_double	float64	qc	Ширина исходного 95% интервала оценки deltaG для двойного мутанта; не интервал эпистаза	kcal/mol	0
+measurement_qc.parquet	protease_dG_disagreement_double	float64	qc	Абсолютное различие оценок deltaG по трипсину и химотрипсину для двойного мутанта	kcal/mol	0

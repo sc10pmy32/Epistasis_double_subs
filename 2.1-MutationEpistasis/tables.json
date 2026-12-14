@@ -1,0 +1,50 @@
+[
+  {
+    "file": "proteins.parquet",
+    "rows": 153,
+    "columns": 8,
+    "key": [
+      "protein_id"
+    ]
+  },
+  {
+    "file": "observations.parquet",
+    "rows": 131143,
+    "columns": 6,
+    "key": [
+      "observation_id"
+    ]
+  },
+  {
+    "file": "targets.parquet",
+    "rows": 131143,
+    "columns": 4,
+    "key": [
+      "observation_id"
+    ]
+  },
+  {
+    "file": "features_single_effects.parquet",
+    "rows": 131143,
+    "columns": 5,
+    "key": [
+      "observation_id"
+    ]
+  },
+  {
+    "file": "features_structure.parquet",
+    "rows": 131143,
+    "columns": 92,
+    "key": [
+      "observation_id"
+    ]
+  },
+  {
+    "file": "measurement_qc.parquet",
+    "rows": 131143,
+    "columns": 3,
+    "key": [
+      "observation_id"
+    ]
+  }
+]
